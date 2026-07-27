@@ -16,10 +16,14 @@
   border-radius: var(--ge-radius-pill);
   font-family: var(--ge-font-display); font-stretch: 80%; letter-spacing: var(--ge-track-display); text-transform: uppercase; font-size: var(--ge-text-s);
   background: var(--ge-plum); color: var(--ge-chalk); border-color: var(--ge-plum);
-  cursor: pointer; text-decoration: none;
+  cursor: pointer; text-decoration: none; white-space: nowrap;
   transition: background var(--ge-duration) var(--ge-ease), transform var(--ge-duration) var(--ge-ease);
 }
 .ge-btn:hover { background: var(--ge-plum-inset); }
+
+/* Ghost buttons sit on the plum topbar — chalk, not plum-on-plum */
+.ge-topbar .ge-btn--ghost { color: var(--ge-chalk); border-color: var(--ge-line-light); background: transparent; }
+.ge-topbar .ge-btn--ghost:hover { background: var(--ge-plum-inset); }
 .ge-btn:active { transform: scale(0.98); }
 
 .ge-btn--ghost { background: transparent; color: var(--ge-ink); }
