@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protection — Gear Envy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon-256.png">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body data-page="protection.html" data-role="lender">
+<div id="ge-chrome-top"></div>
+
+<main class="ge-main">
+  <section class="ge-section--tight">
+    <div class="ge-container">
+      <p class="ge-eyebrow">Dan K. · Protection centre</p>
+      <h1 class="ge-h2">Deposits, condition reports, <em>claims.</em></h1>
+
+      <div class="ge-split ge-split--wide-first" style="margin-top: var(--ge-space-s)">
+        <div class="ge-stack" style="gap: var(--ge-space-xs)">
+
+          <div class="ge-panel">
+            <p class="ge-label">Deposit holds right now</p>
+            <div class="ge-row-card">
+              <div class="ge-row-card-head"><div>
+                <p class="ge-row-card-title">Marcus L. — A7 IV + 24–70mm</p>
+                <p class="ge-row-card-meta">Out since 24 Jul · returns 28 Jul</p>
+              </div><span class="ge-badge ge-badge--amber">$400 HELD</span></div>
+              <p class="ge-small">Pre-authorisation on the renter's card. Releases automatically when you confirm the check-in photos — or stays put if you flag an issue within 24h.</p>
+              <div class="ge-row-card-actions">
+                <a class="ge-btn ge-btn--small" href="requests.html">Do the check-in</a>
+                <button class="ge-btn ge-btn--ghost ge-btn--small" onclick="document.getElementById('ge-claim').scrollIntoView({behavior:'smooth'})">Flag an issue</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ge-panel" id="ge-claim">
+            <p class="ge-label">Open a damage claim</p>
+            <ol class="ge-timeline">
+              <li data-state="done"><p class="ge-timeline-title">Compare the photo sets</p><p class="ge-timeline-meta">Check-out vs check-in — the timestamped record is the evidence base.</p></li>
+              <li data-state="current"><p class="ge-timeline-title">Describe the damage &amp; amount</p><p class="ge-timeline-meta">Repair quote or replacement cost, capped at the deposit for quick resolution.</p></li>
+              <li><p class="ge-timeline-title">Gear Envy reviews</p><p class="ge-timeline-meta">Human review within 5 business days [working assumption]. Renter can respond with their own evidence.</p></li>
+              <li><p class="ge-timeline-title">Deposit adjudication</p><p class="ge-timeline-meta">Partial or full release to you. Protection covers accidental damage beyond the deposit, up to $2,000.</p></li>
+            </ol>
+            <form data-demo="">
+              <div class="ge-field"><label class="ge-label" for="cl-what">What happened</label>
+              <textarea class="ge-textarea" id="cl-what" placeholder="e.g. Scratch on the rear LCD, visible in check-in photo 3, not present in check-out set…"></textarea></div>
+              <div class="ge-grid ge-grid--2">
+                <div class="ge-field"><label class="ge-label" for="cl-amt">Claim amount (AUD)</label><input class="ge-input" id="cl-amt" type="number" placeholder="180"></div>
+                <div class="ge-field"><label class="ge-label" for="cl-ev">Evidence photos</label><input class="ge-input" id="cl-ev" type="file" accept="image/*" multiple></div>
+              </div>
+              <button class="ge-btn" type="submit">Submit claim</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="ge-stack" style="gap: var(--ge-space-xs)">
+          <div class="ge-panel">
+            <p class="ge-label">Your cover</p>
+            <div class="ge-stack">
+              <span class="ge-small"><strong>Gear protection</strong> — every rental, accidental damage to $2,000 <span class="ge-price-tag">Brief §5</span></span>
+              <span class="ge-small"><strong>Deposit holds</strong> — $200–$500 per booking, scaled to gear value <span class="ge-price-tag">D-017</span></span>
+              <span class="ge-small"><strong>Verified renters</strong> — ID + payment checked before approval <span class="ge-price-tag">D-018</span></span>
+            </div>
+          </div>
+          <div class="ge-panel ge-panel--dark">
+            <p class="ge-label" style="color:var(--ge-paper)">Claim history</p>
+            <p class="ge-small" style="color:var(--ge-paper-muted)">Zero claims in 47 rentals. Your honest listings and thorough handovers are why.</p>
+            <p class="ge-stat-value" style="color:var(--marketplaceColor); margin-top: var(--ge-space-2xs)">0</p>
+          </div>
+          <div class="ge-notice ge-notice--amber">
+            <div><strong>Not insurance.</strong> The protection pool is self-funded at MVP while a partner is sourced (D-006). We never call it "insurance" — and neither should your listing copy.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div id="ge-chrome-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

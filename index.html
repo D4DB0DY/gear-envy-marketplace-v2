@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gear Envy — rent premium cameras &amp; drones from Sydney locals</title>
+<meta name="description" content="Peer-to-peer rental for premium creator gear. Cameras and drones from verified Sydney owners — book for the weekend, shoot, hand it back.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon-256.png">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body data-page="index.html" data-role="public">
+<div id="ge-chrome-top"></div>
+
+<main class="ge-main">
+
+  <!-- Hero + search -->
+  <section class="ge-hero">
+    <div class="ge-container">
+      <div class="ge-hero-grid">
+        <div>
+          <p class="ge-eyebrow">Sydney · Cameras &amp; drones</p>
+          <h1 class="ge-h1">Something better <em>than you own.</em></h1>
+          <p class="ge-lede">Premium kit, handed over by verified locals — for the weekend, the shoot, the trip. Real daily prices, every handover documented, no four-figure receipt.</p>
+          <form class="ge-searchbar" action="search.html" method="get" role="search" aria-label="Search gear">
+            <div class="ge-searchbar-field">
+              <label class="ge-searchbar-label" for="q">What</label>
+              <input class="ge-searchbar-input" id="q" name="q" type="text" placeholder="Sony A7 IV, Mavic, 35mm prime…">
+            </div>
+            <div class="ge-searchbar-field">
+              <label class="ge-searchbar-label" for="where">Where</label>
+              <input class="ge-searchbar-input" id="where" name="where" type="text" placeholder="Lower north shore" list="ge-suburbs">
+              <datalist id="ge-suburbs">
+                <option value="Mosman"><option value="Neutral Bay"><option value="Crows Nest">
+                <option value="Manly"><option value="Freshwater"><option value="Dee Why">
+              </datalist>
+            </div>
+            <div class="ge-searchbar-field">
+              <label class="ge-searchbar-label" for="from">Dates</label>
+              <input class="ge-searchbar-input" id="from" name="dates" type="text" placeholder="This weekend">
+            </div>
+            <button class="ge-btn" type="submit">Search</button>
+          </form>
+          <p class="ge-small" style="margin-top: var(--ge-space-2xs)">Every renter ID-verified · Every handover photo-documented · Deposit held, never charged</p>
+        </div>
+        <div class="ge-hero-media ge-reveal">
+          <span class="ge-frame ge-frame--large" aria-hidden="true"></span>
+          <img src="assets/hero-drone-car-golden-hour.jpg" alt="A creator loading a drone hard-case into a car on a Sydney terrace street at golden hour" fetchpriority="high">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="ge-section--tight">
+    <div class="ge-container">
+      <p class="ge-eyebrow">01 · Browse the catalogue</p>
+      <h2 class="ge-h2">Cameras and drones. <em>Proper ones.</em></h2>
+      <div class="ge-grid ge-grid--4 ge-reveal-stagger" style="margin-top: var(--ge-space-s)">
+        <a class="ge-tile" href="search.html?cat=cameras&sub=Mirrorless%20bodies">
+          <span class="ge-frame" aria-hidden="true"></span><img src="assets/tile-mirrorless.jpg" alt="Mirrorless camera body" loading="lazy">
+          <span class="ge-tile-label"><span class="ge-tile-name">Mirrorless bodies</span><p class="ge-tile-sub">Full-frame · APS-C</p></span>
+        </a>
+        <a class="ge-tile" href="search.html?cat=drones">
+          <span class="ge-frame" aria-hidden="true"></span><img src="assets/tile-drone.jpg" alt="Drone in flight at sunrise" loading="lazy">
+          <span class="ge-tile-label"><span class="ge-tile-name">Drones</span><p class="ge-tile-sub">Cinema · Travel · FPV</p></span>
+        </a>
+        <a class="ge-tile" href="search.html?cat=cameras&sub=Lenses">
+          <span class="ge-frame" aria-hidden="true"></span><img src="assets/tile-lenses.jpg" alt="Prime lenses on a café table" loading="lazy">
+          <span class="ge-tile-label"><span class="ge-tile-name">Lenses</span><p class="ge-tile-sub">Primes · Zooms · Anamorphic</p></span>
+        </a>
+        <a class="ge-tile" href="search.html?cat=support">
+          <span class="ge-frame" aria-hidden="true"></span><img src="assets/tile-gimbal.jpg" alt="Gimbal and support kit in a car boot" loading="lazy">
+          <span class="ge-tile-label"><span class="ge-tile-name">Support &amp; accessories</span><p class="ge-tile-sub">Gimbals · Lighting · Audio</p></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured listings -->
+  <section class="ge-section ge-section--raised">
+    <div class="ge-container">
+      <p class="ge-eyebrow">02 · Near you</p>
+      <h2 class="ge-h2">This weekend's <em>most wanted.</em></h2>
+      <div class="ge-grid ge-grid--4 ge-reveal-stagger" id="ge-featured" style="margin-top: var(--ge-space-s)"></div>
+      <div style="margin-top: var(--ge-space-m)">
+        <a class="ge-btn ge-btn--ghost" href="search.html">Browse all 12 listings</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="ge-section">
+    <div class="ge-container">
+      <div class="ge-split">
+        <div>
+          <p class="ge-eyebrow">03 · For renters</p>
+          <h2 class="ge-h2">Stop wanting it. <em>Start shooting with it.</em></h2>
+          <ol class="ge-stack" style="list-style:none; padding:0; margin: var(--ge-space-s) 0 0">
+            <li><span class="ge-marker">01</span><h3 class="ge-h4">Find the kit for the job</h3><p class="ge-body">Browse cameras and drones from verified Sydney owners. Pick your dates, see the real daily price upfront — no hidden extras.</p></li>
+            <li><span class="ge-marker">02</span><h3 class="ge-h4">Book and pick up locally</h3><p class="ge-body">Reserve in a couple of taps, then collect from the owner. Every handover includes a photo condition check, so both sides know exactly what's what.</p></li>
+            <li><span class="ge-marker">03</span><h3 class="ge-h4">Shoot, then hand it back</h3><p class="ge-body">Do the work. Return the gear in the shape you got it. Try something different next weekend — that's the whole point.</p></li>
+          </ol>
+        </div>
+        <div>
+          <p class="ge-eyebrow">04 · For lenders</p>
+          <h2 class="ge-h2">Your kit could be <em>working weekends.</em></h2>
+          <ol class="ge-stack" style="list-style:none; padding:0; margin: var(--ge-space-s) 0 0">
+            <li><span class="ge-marker">01</span><h3 class="ge-h4">List in minutes</h3><p class="ge-body">Photograph your gear, set your daily rate and availability. We guide pricing so your listing stays competitive.</p></li>
+            <li><span class="ge-marker">02</span><h3 class="ge-h4">Approve every rental</h3><p class="ge-body">Renters are ID-verified. You review each request and approve or decline — your gear, your call, every time.</p></li>
+            <li><span class="ge-marker">03</span><h3 class="ge-h4">Get paid on return</h3><p class="ge-body">Hand over, hand back, get paid. Gear Envy's 15% service fee covers the platform, payments and protection process — the rest is yours.</p></li>
+          </ol>
+          <a class="ge-btn ge-btn--dark" href="dashboard.html" style="margin-top: var(--ge-space-xs)">Open the lender dashboard</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust band -->
+  <section class="ge-section ge-section--dark ge-dark">
+    <div class="ge-container">
+      <p class="ge-eyebrow ge-eyebrow--light">05 · Trust &amp; safety</p>
+      <h2 class="ge-h2">Handing over a $4,000 camera should feel <em>boring.</em></h2>
+      <div class="ge-grid ge-grid--4 ge-reveal-stagger" style="margin-top: var(--ge-space-s)">
+        <div class="ge-panel ge-panel--dark"><h3 class="ge-h4">Verified IDs</h3><p class="ge-small" style="color:var(--ge-paper-muted)">Every renter completes ID verification before their first booking.</p></div>
+        <div class="ge-panel ge-panel--dark"><h3 class="ge-h4">Deposit holds</h3><p class="ge-small" style="color:var(--ge-paper-muted)">A $200–$500 pre-authorisation is held for the rental, released on return. Never a charge.</p></div>
+        <div class="ge-panel ge-panel--dark"><h3 class="ge-h4">Photo handovers</h3><p class="ge-small" style="color:var(--ge-paper-muted)">Timestamped condition photos at check-out and check-in, stored on the booking.</p></div>
+        <div class="ge-panel ge-panel--dark"><h3 class="ge-h4">Gear protection</h3><p class="ge-small" style="color:var(--ge-paper-muted)">12% protection on every rental, covering accidental damage up to $2,000.</p></div>
+      </div>
+      <div style="margin-top: var(--ge-space-m)"><a class="ge-btn ge-btn--light" href="trust.html">How trust works on Gear Envy</a></div>
+    </div>
+  </section>
+
+  <!-- What's next -->
+  <section class="ge-section">
+    <div class="ge-container" style="text-align:center">
+      <p class="ge-eyebrow">06 · What's next</p>
+      <h2 class="ge-h2">Cameras first. <em>Then the good stuff.</em></h2>
+      <p class="ge-lede" style="margin-inline:auto">Once the camera and drone catalogue is humming, Gear Envy opens up to the rest of the shed. On the roadmap — not available yet.</p>
+      <div class="ge-cluster" style="justify-content:center; margin-top: var(--ge-space-s)">
+        <span class="ge-chip" aria-pressed="false">Pizza ovens</span>
+        <span class="ge-chip" aria-pressed="false">Projectors</span>
+        <span class="ge-chip" aria-pressed="false">Camping rigs</span>
+        <span class="ge-chip" aria-pressed="false">E-bikes</span>
+        <span class="ge-chip" aria-pressed="false">Party sound</span>
+        <span class="ge-chip" aria-pressed="false">Jet skis</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="ge-chrome-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var featured = ['l1', 'l2', 'l3', 'l7'].map(GE.findListing);
+  document.getElementById('ge-featured').innerHTML = featured.map(GE.listingCard).join('');
+});
+</script>
+</body>
+</html>

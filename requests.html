@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Requests — Gear Envy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon-256.png">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body data-page="requests.html" data-role="lender">
+<div id="ge-chrome-top"></div>
+
+<main class="ge-main">
+  <section class="ge-section--tight">
+    <div class="ge-container">
+      <p class="ge-eyebrow">Dan K. · Requests</p>
+      <h1 class="ge-h2">Your gear, <em>your call.</em></h1>
+      <p class="ge-lede">Review every renter before you commit — tier, rating, history. Declining costs you nothing.</p>
+
+      <div class="ge-cluster" style="margin-bottom: var(--ge-space-m)" role="group" aria-label="Filter requests">
+        <button class="ge-chip" data-tab="requested" aria-pressed="true">Needs an answer</button>
+        <button class="ge-chip" data-tab="active" aria-pressed="false">Active rentals</button>
+        <button class="ge-chip" data-tab="completed" aria-pressed="false">History</button>
+      </div>
+
+      <div class="ge-stack" id="ge-requests" style="max-width: 860px"></div>
+    </div>
+  </section>
+</main>
+
+<div id="ge-chrome-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var fmt = function (s) { return new Date(s + 'T00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }); };
+  var statusBadge = {
+    'requested': '<span class="ge-badge ge-badge--amber">Awaiting you</span>',
+    'approved': '<span class="ge-badge ge-badge--success">Approved</span>',
+    'checked-out': '<span class="ge-badge">Gear out</span>',
+    'completed': '<span class="ge-badge ge-badge--verified">Completed</span>'
+  };
+
+  function renterCard(r) {
+    return '<div class="ge-panel ge-panel--raised" style="padding: var(--ge-space-2xs)">' +
+      '<div class="ge-row-card-head"><div>' +
+        '<p class="ge-host-card-name">' + r.name + ' ' + GE.tierBadge(r.tier) + '</p>' +
+        '<p class="ge-small">' + r.rating + '★ · ' + r.rentals + ' rentals · ID-verified</p>' +
+      '</div><span class="ge-avatar">' + r.name.split(' ').map(function (w) { return w[0]; }).join('') + '</span></div></div>';
+  }
+
+  function row(b) {
+    var l = GE.findListing(b.listing);
+    var actions = b.status === 'requested'
+      ? '<button class="ge-btn ge-btn--small" data-approve>Approve · earn ' + GE.money(b.payout) + '</button>' +
+        '<button class="ge-btn ge-btn--ghost ge-btn--small" data-decline>Decline</button>'
+      : b.status === 'checked-out'
+      ? '<a class="ge-btn ge-btn--small" href="protection.html">Return check-in</a>' +
+        '<button class="ge-btn ge-btn--ghost ge-btn--small" onclick="GE.toast(\'Demo — message thread\')">Message</button>'
+      : '<button class="ge-btn ge-btn--ghost ge-btn--small" onclick="GE.toast(\'Demo — booking receipt\')">Receipt</button>';
+    return '<div class="ge-row-card">' +
+      '<div class="ge-row-card-head"><div>' +
+        '<p class="ge-row-card-title">' + l.title + '</p>' +
+        '<p class="ge-row-card-meta">' + fmt(b.start) + ' → ' + fmt(b.end) + ' · ' + b.days + ' day' + (b.days > 1 ? 's' : '') + ' · gross ' + GE.money(b.total - (b.total * 0.12 / 1.12)) + ' · your payout ' + GE.money(b.payout) + '</p>' +
+      '</div>' + statusBadge[b.status] + '</div>' +
+      renterCard(b.renter) +
+      '<div class="ge-row-card-actions">' + actions + '</div></div>';
+  }
+
+  function render(tab) {
+    var list = GE.bookings.filter(function (b) {
+      if (b.role !== 'lender') return false;
+      if (tab === 'requested') return b.status === 'requested';
+      if (tab === 'active') return b.status === 'approved' || b.status === 'checked-out';
+      return b.status === 'completed';
+    });
+    document.getElementById('ge-requests').innerHTML = list.length ? list.map(row).join('') :
+      '<div class="ge-empty"><p class="ge-empty-title">All clear.</p><p class="ge-small">New requests land here — most lenders answer within a few hours.</p></div>';
+    document.querySelectorAll('[data-approve]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        b.closest('.ge-row-card').style.opacity = '0.4';
+        GE.toast('Approved — renter charged, pickup address shared');
+      });
+    });
+    document.querySelectorAll('[data-decline]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        b.closest('.ge-row-card').style.opacity = '0.4';
+        GE.toast('Declined — renter notified, never charged');
+      });
+    });
+  }
+
+  document.querySelectorAll('[data-tab]').forEach(function (c) {
+    c.addEventListener('click', function () {
+      document.querySelectorAll('[data-tab]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      c.setAttribute('aria-pressed', 'true');
+      render(c.dataset.tab);
+    });
+  });
+  render('requested');
+});
+</script>
+</body>
+</html>

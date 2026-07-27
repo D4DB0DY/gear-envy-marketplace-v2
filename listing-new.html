@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>List your gear — Gear Envy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon-256.png">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body data-page="listing-new.html" data-role="lender">
+<div id="ge-chrome-top"></div>
+
+<main class="ge-main">
+  <section class="ge-section--tight">
+    <div class="ge-container" style="max-width: 760px">
+
+      <ol class="ge-stepper" id="ge-wiz-steps" aria-label="Listing steps">
+        <li aria-current="step"><span class="ge-stepper-num">01</span> Photos</li>
+        <li><span class="ge-stepper-num">02</span> Details</li>
+        <li><span class="ge-stepper-num">03</span> Pricing</li>
+        <li><span class="ge-stepper-num">04</span> Availability</li>
+        <li><span class="ge-stepper-num">05</span> Review</li>
+      </ol>
+
+      <div id="ge-wiz"></div>
+
+      <div class="ge-cluster" style="margin-top: var(--ge-space-m); justify-content: space-between">
+        <button class="ge-btn ge-btn--ghost" id="ge-wiz-back" type="button">← Back</button>
+        <button class="ge-btn" id="ge-wiz-next" type="button">Continue →</button>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div id="ge-chrome-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var step = 0;
+  var state = { photos: 0, title: '', category: '', rate: 75, deposit: 300, instantBook: false };
+
+  var steps = [
+    /* 0 — photos */
+    function () {
+      return '<p class="ge-eyebrow">Step 1 of 5</p><h1 class="ge-h2">Show it <em>properly.</em></h1>' +
+        '<p class="ge-lede">Renters book with their eyes. Natural light, every angle, every scratch — honest photos get better renters.</p>' +
+        '<div class="ge-handoff-grid" style="max-width: 560px">' +
+          [1, 2, 3, 4].map(function (n) {
+            return '<button class="ge-handoff-slot" data-photo="' + n + '"><span>+ Photo ' + n + '</span><span class="ge-handoff-time">' + (n === 1 ? 'The hero shot' : n === 2 ? 'What\'s included' : n === 3 ? 'Close-up of condition' : 'Serial number (private)') + '</span></button>';
+          }).join('') +
+        '</div>' +
+        '<p class="ge-hint" style="margin-top: var(--ge-space-2xs)">Serial-number photos are never public — they\'re your protection in a dispute.</p>';
+    },
+    /* 1 — details */
+    function () {
+      return '<p class="ge-eyebrow">Step 2 of 5</p><h1 class="ge-h2">The <em>specifics.</em></h1>' +
+        '<div class="ge-field"><label class="ge-label" for="wz-title">Listing title</label>' +
+        '<input class="ge-input" id="wz-title" placeholder="Sony A7 IV + 24–70mm f/2.8 GM II" value="' + state.title + '"></div>' +
+        '<div class="ge-field"><label class="ge-label" for="wz-cat">Category</label><select class="ge-select" id="wz-cat">' +
+        GE.categories.map(function (c) { return '<option value="' + c.id + '"' + (state.category === c.id ? ' selected' : '') + '>' + c.label + '</option>'; }).join('') +
+        '</select><p class="ge-hint">Support &amp; accessories is a native category here — the old platform couldn\'t file it (D-021).</p></div>' +
+        '<div class="ge-field"><label class="ge-label" for="wz-desc">Description</label>' +
+        '<textarea class="ge-textarea" id="wz-desc" placeholder="Condition, what\'s included (batteries, cards, chargers), quirks renters should know…"></textarea></div>' +
+        '<div class="ge-field"><label class="ge-label" for="wz-suburb">Pickup suburb</label><input class="ge-input" id="wz-suburb" value="Mosman"></div>';
+    },
+    /* 2 — pricing */
+    function () {
+      var similar = GE.listings.filter(function (l) { return l.category === (state.category || 'cameras'); }).slice(0, 3);
+      return '<p class="ge-eyebrow">Step 3 of 5</p><h1 class="ge-h2">Name your <em>rate.</em></h1>' +
+        '<div class="ge-grid ge-grid--2">' +
+          '<div class="ge-field"><label class="ge-label" for="wz-rate">Daily rate (AUD)</label><input class="ge-input" id="wz-rate" type="number" min="10" value="' + state.rate + '"></div>' +
+          '<div class="ge-field"><label class="ge-label" for="wz-dep">Deposit hold</label><select class="ge-select" id="wz-dep">' +
+            [200, 300, 400, 500].map(function (d) { return '<option' + (state.deposit === d ? ' selected' : '') + '>$' + d + '</option>'; }).join('') +
+          '</select><p class="ge-hint">Scales with replacement cost (D-017).</p></div>' +
+        '</div>' +
+        '<div class="ge-panel ge-panel--raised"><p class="ge-label">What similar Sydney kit earns</p>' +
+          similar.map(function (l) { return '<div class="ge-price-row"><span>' + l.title + '</span><span>' + GE.money(l.rate) + '/day</span></div>'; }).join('') +
+        '</div>' +
+        '<div class="ge-notice ge-notice--amber" style="margin-top: var(--ge-space-xs)"><div>Gear Envy\'s 15% service fee comes out of your rate — the renter pays nothing on top <span class="ge-price-tag">D-011 working default</span>. At $' + state.rate + '/day you pocket <strong>' + GE.money(state.rate * 0.85) + '</strong>.</div></div>';
+    },
+    /* 3 — availability */
+    function () {
+      return '<p class="ge-eyebrow">Step 4 of 5</p><h1 class="ge-h2">Your <em>calendar, your rules.</em></h1>' +
+        '<p class="ge-lede">Block the weekends you want the gear yourself. Everything else stays bookable.</p>' +
+        '<div class="ge-cal" data-cal data-select="range" style="max-width: 420px"></div>' +
+        '<label class="ge-filter-check" style="margin-top: var(--ge-space-xs)"><input type="checkbox" id="wz-instant"' + (state.instantBook ? ' checked' : '') + '> Allow instant book for Trusted-tier renters and above</label>' +
+        '<p class="ge-hint">Off by default — most lenders prefer to approve every request themselves.</p>';
+    },
+    /* 4 — review */
+    function () {
+      return '<p class="ge-eyebrow">Step 5 of 5</p><h1 class="ge-h2">Ready to go <em>live?</em></h1>' +
+        '<div class="ge-row-card">' +
+          '<div class="ge-row-card-head"><div>' +
+            '<p class="ge-row-card-title">' + (state.title || 'Untitled listing') + '</p>' +
+            '<p class="ge-row-card-meta">' + (state.category || 'cameras') + ' · ' + state.photos + ' photos · pickup Mosman</p>' +
+          '</div><span class="ge-badge ge-badge--amber">DRAFT</span></div>' +
+          '<div class="ge-price-rows">' +
+            '<div class="ge-price-row"><span>Your daily rate</span><span>' + GE.money(state.rate) + '</span></div>' +
+            '<div class="ge-price-row"><span>Service fee (15%)</span><span>−' + GE.money(state.rate * 0.15) + '</span></div>' +
+            '<div class="ge-price-row ge-price-row--total"><span>You earn per day</span><span>' + GE.money(state.rate * 0.85) + '</span></div>' +
+            '<div class="ge-price-row ge-price-row--muted"><span>Deposit hold on renters</span><span>' + GE.money(state.deposit) + '</span></div>' +
+          '</div>' +
+          '<div class="ge-notice ge-notice--success"><div><strong>Protected from day one.</strong> Every rental includes the 12% gear protection, ID-verified renters, deposit holds and photo handovers.</div></div>' +
+        '</div>';
+    }
+  ];
+
+  function render() {
+    document.getElementById('ge-wiz').innerHTML = steps[step]();
+    document.querySelectorAll('#ge-wiz-steps li').forEach(function (li, i) {
+      li.removeAttribute('aria-current');
+      li.dataset.state = i < step ? 'done' : '';
+      if (i === step) li.setAttribute('aria-current', 'step');
+    });
+    document.getElementById('ge-wiz-back').style.visibility = step === 0 ? 'hidden' : 'visible';
+    document.getElementById('ge-wiz-next').textContent = step === steps.length - 1 ? 'Publish listing' : 'Continue →';
+
+    /* per-step bindings */
+    document.querySelectorAll('[data-photo]').forEach(function (s) {
+      s.addEventListener('click', function () {
+        if (!s.classList.contains('ge-handoff-slot--filled')) {
+          s.classList.add('ge-handoff-slot--filled');
+          s.innerHTML = '<span>✓ Photo added</span><span class="ge-handoff-time">just now</span>';
+          state.photos++;
+        }
+      });
+    });
+    GE.initCals(document.getElementById('ge-wiz'));
+    var cal = document.querySelector('#ge-wiz [data-cal]');
+    if (cal) cal.addEventListener('ge:range', function () { GE.toast('Blocked — those days stay yours'); });
+  }
+
+  function harvest() {
+    var t = document.getElementById('wz-title'); if (t) state.title = t.value;
+    var c = document.getElementById('wz-cat'); if (c) state.category = c.value;
+    var r = document.getElementById('wz-rate'); if (r) state.rate = +r.value || state.rate;
+    var d = document.getElementById('wz-dep'); if (d) state.deposit = +d.value.replace('$', '');
+    var i = document.getElementById('wz-instant'); if (i) state.instantBook = i.checked;
+  }
+
+  document.getElementById('ge-wiz-next').addEventListener('click', function () {
+    harvest();
+    if (step < steps.length - 1) { step++; render(); window.scrollTo(0, 0); }
+    else { GE.toast('Listing published — welcome to the catalogue'); setTimeout(function () { location.href = 'listings.html'; }, 900); }
+  });
+  document.getElementById('ge-wiz-back').addEventListener('click', function () {
+    harvest(); if (step > 0) { step--; render(); }
+  });
+
+  render();
+});
+</script>
+</body>
+</html>

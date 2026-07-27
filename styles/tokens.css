@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Gear Envy — custom marketplace v2 · design tokens
+   --------------------------------------------------------------------------
+   Brand system: "The Handover" (seblundy/GearEnvy design-system.md).
+   The brand is the frame; the envy is whatever we put inside it.
+
+   Four colours, fixed roles. No others.
+     Plum  #2A2334 — primary ground / default surface
+     Dusk  #D2622A — the signature: brackets, accents. One dusk moment
+                     per surface
+     Chalk #F2EADF — light ground and text on plum. The paper
+     Field #7E8F6B — plant / outdoor tiers ONLY. Never in launch material
+   Support inks: blackout #16130F, mauve #9E8FA8, warm mauve #C0A8A0,
+   paper #F7F3E9.
+
+   Type roles (never mixed in one role):
+     Archivo 800 (stretch 80%) — display, names, prices, buttons
+     DM Mono 500 — specifications, numbers, eyebrows
+     Spectral 400/600 — running prose
+     Instrument Serif italic — the ONE human line only
+
+   Baseline grid: mobile-first, 6px below 768px, 8px from 768px up.
+   ========================================================================== */
+
+:root {
+  /* Brand tokens (verbatim from design-system.md) */
+  --ge-plum: #2A2334;
+  --ge-plum-inset: #221C2B;
+  --ge-dusk: #D2622A;
+  --ge-chalk: #F2EADF;
+  --ge-field: #7E8F6B;
+  --ge-blackout: #16130F;
+  --ge-mauve: #9E8FA8;
+  --ge-mauve-warm: #C0A8A0;
+  --ge-paper-card: #F7F3E9;
+
+  /* Role mapping — the v1 names, re-pointed at the Handover palette so
+     base.css/components.css carry over */
+  --marketplaceColor: #D2622A;          /* dusk — the accent              */
+  --marketplaceColorDark: #B04E1F;      /* dusk, hover shade              */
+  --marketplaceColorLight: #F0D9CB;     /* dusk tint on chalk             */
+  --colorSuccess: #2A2334;              /* plum — palette-true "good"     */
+  --colorFail: #B04E1F;                 /* dusk-dark — warnings/errors    */
+  --fontFamily: 'Spectral', Georgia, 'Times New Roman', serif;
+
+  /* Surfaces */
+  --ge-paper: #F2EADF;                  /* chalk — page ground            */
+  --ge-paper-2: #EAE0D1;                /* chalk, recessed step           */
+  --ge-paper-3: #DCD2C0;                /* chalk, sunken / image wells    */
+  --ge-paper-muted: #9E8FA8;            /* mauve — muted on dark          */
+  --ge-ink: #2A2334;                    /* plum — text + dark sections    */
+  --ge-ink-2: #221C2B;                  /* deep plum — inset on plum      */
+  --ge-ink-3: #38304A;                  /* plum, raised step              */
+  --ge-ink-muted: rgba(42, 35, 52, 0.68); /* plum at 68% on chalk (AA)   */
+
+  /* Hairlines — plum on light, chalk on dark */
+  --ge-line: rgba(42, 35, 52, 0.16);
+  --ge-line-faint: rgba(42, 35, 52, 0.08);
+  --ge-line-strong: rgba(42, 35, 52, 0.36);
+  --ge-line-light: rgba(242, 234, 223, 0.2);
+  --ge-line-light-faint: rgba(242, 234, 223, 0.1);
+
+  /* Semantic / product states (palette-derived) */
+  --ge-success-bg: #E4DFD0;
+  --ge-fail-bg: #F0D9CB;
+  --ge-info-bg: #E8E2D8;
+  --ge-warn: #B04E1F;
+  --ge-rating: #D2622A;
+
+  /* Trust tiers — tints of chalk/plum; Elite inverts */
+  --ge-tier-1-bg: #E8E2D8;
+  --ge-tier-2-bg: #E4DFD0;
+  --ge-tier-3-bg: #F0D9CB;
+  --ge-tier-4-bg: #2A2334;
+
+  /* Calendar day states */
+  --ge-cal-booked-bg: #E4DFD6;
+  --ge-cal-blocked-bg: #F0D9CB;
+  --ge-cal-range-bg: #F0D9CB;
+
+  /* The bracket frame — construction locked to design-system.md §3:
+     stroke scales with the framed surface */
+  --ge-bracket: #D2622A;
+  --ge-bracket-stroke-l: 12px;
+  --ge-bracket-stroke-s: 6px;
+  --ge-bracket-arm: 28px;
+
+  /* Typography */
+  --ge-font-display: 'Archivo', -apple-system, 'Helvetica Neue', sans-serif;
+  --ge-font-body: 'Spectral', Georgia, 'Times New Roman', serif;
+  --ge-font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --ge-font-human: 'Instrument Serif', Georgia, serif;
+
+  --ge-text-xs: 12px;
+  --ge-text-s: 14px;
+  --ge-text-m: 16px;
+  --ge-text-l: 18px;
+  --ge-text-xl: 22px;
+  --ge-text-2xl: 28px;
+  --ge-text-3xl: 36px;
+  --ge-text-4xl: 48px;
+  --ge-text-hero: clamp(40px, 9vw, 72px);
+
+  --ge-leading-tight: 1.08;
+  --ge-leading-snug: 1.25;
+  --ge-leading-body: 1.6;
+
+  --ge-track-display: -0.02em;
+  --ge-track-eyebrow: 0.12em;
+
+  /* Spacing — 6px baseline (mobile); redefined to 8px at 768px */
+  --ge-space-3xs: 6px;
+  --ge-space-2xs: 12px;
+  --ge-space-xs: 18px;
+  --ge-space-s: 24px;
+  --ge-space-m: 36px;
+  --ge-space-l: 48px;
+  --ge-space-xl: 72px;
+  --ge-space-2xl: 96px;
+  --ge-space-3xl: 120px;
+
+  --ge-gutter: 24px;
+  --ge-container: 1168px;
+
+  /* Component metrics (on baseline) */
+  --ge-nav-height: 60px;
+  --ge-control-height: 48px;
+  --ge-control-height-s: 36px;
+  --ge-marker-size: 42px;
+  --ge-avatar-s: 36px;
+  --ge-avatar-m: 48px;
+  --ge-avatar-l: 72px;
+  --ge-card-media-ratio: 4 / 3;
+  --ge-booking-panel-width: 384px;
+  --ge-filter-rail-width: 272px;
+  --ge-subnav-height: 48px;
+
+  --ge-radius-s: 6px;
+  --ge-radius-m: 12px;
+  --ge-radius-l: 18px;
+  --ge-radius-pill: 999px;
+
+  --ge-border-width: 1px;
+  --ge-border-width-strong: 2px;
+
+  /* Depth + motion */
+  --ge-shadow-lift: 0 12px 30px -18px rgba(42, 35, 52, 0.55);
+  --ge-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ge-duration: 0.18s;
+  --ge-duration-reveal: 0.55s;
+  --ge-reveal-rise: 12px;
+  --ge-stagger: 0.08s;
+}
+
+/* 8px baseline from 768px up */
+@media (min-width: 768px) {
+  :root {
+    --ge-space-3xs: 8px;
+    --ge-space-2xs: 16px;
+    --ge-space-xs: 24px;
+    --ge-space-s: 32px;
+    --ge-space-m: 40px;
+    --ge-space-l: 64px;
+    --ge-space-xl: 96px;
+    --ge-space-2xl: 128px;
+    --ge-space-3xl: 160px;
+
+    --ge-gutter: 32px;
+    --ge-nav-height: 64px;
+    --ge-marker-size: 48px;
+    --ge-subnav-height: 56px;
+  }
+}

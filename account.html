@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account — Gear Envy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon-256.png">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body data-page="account.html" data-role="renter">
+<div id="ge-chrome-top"></div>
+
+<main class="ge-main">
+  <section class="ge-section--tight">
+    <div class="ge-container">
+
+      <div class="ge-host-card" style="max-width: 560px; margin-bottom: var(--ge-space-m)">
+        <div class="ge-host-card-head">
+          <span class="ge-avatar ge-avatar--l">SR</span>
+          <div>
+            <p class="ge-host-card-name" style="font-size: var(--ge-text-xl)">Sam R. <span class="ge-badge ge-badge--trusted">Trusted</span></p>
+            <p class="ge-small">Crows Nest · renting since Mar 2026 · 4.8★ across 7 rentals</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ge-grid ge-grid--2" style="align-items:start">
+
+        <div class="ge-stack" style="gap: var(--ge-space-xs)">
+          <div class="ge-panel">
+            <p class="ge-label">Trust tier progress</p>
+            <div class="ge-cluster" style="margin-bottom: var(--ge-space-2xs)">
+              <span class="ge-badge ge-badge--verified">Verified</span> →
+              <span class="ge-badge ge-badge--trusted">Trusted ✓ you</span> →
+              <span class="ge-badge ge-badge--premium">Premium</span> →
+              <span class="ge-badge ge-badge--elite">Elite</span>
+            </div>
+            <p class="ge-small">3 more rentals at 4.8★ average to reach <strong>Premium</strong> — faster approvals, and marine &amp; premium tech categories when they launch.</p>
+            <div style="background: var(--ge-paper-3); border-radius: var(--ge-radius-pill); height: var(--ge-space-2xs); margin-top: var(--ge-space-2xs)" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Progress to Premium tier">
+              <div style="width: 70%; height: 100%; border-radius: var(--ge-radius-pill); background: var(--ge-ink)"></div>
+            </div>
+          </div>
+
+          <div class="ge-panel">
+            <p class="ge-label">Identity &amp; verification</p>
+            <div class="ge-stack">
+              <span class="ge-small"><span class="ge-badge ge-badge--success">Done</span> Email &amp; phone verified</span>
+              <span class="ge-small"><span class="ge-badge ge-badge--success">Done</span> ID verified — manual review, Mar 2026 <span class="ge-price-tag">D-018 MVP path</span></span>
+              <span class="ge-small"><span class="ge-badge ge-badge--success">Done</span> Payment method verified · 3D Secure on</span>
+            </div>
+          </div>
+
+          <div class="ge-panel">
+            <p class="ge-label">Payment methods</p>
+            <div class="ge-row-card-head"><span class="ge-small ge-mono">Visa •••• 7241</span><span class="ge-badge">Default</span></div>
+            <p class="ge-hint">Deposit pre-authorisations are placed on this card 24h before pickup.</p>
+            <button class="ge-btn ge-btn--ghost ge-btn--small" type="button" onclick="GE.toast('Demo — card management mocked')">Add a card</button>
+          </div>
+        </div>
+
+        <div class="ge-stack" style="gap: var(--ge-space-xs)">
+          <div class="ge-panel">
+            <p class="ge-label">Profile</p>
+            <form data-demo="">
+              <div class="ge-field"><label class="ge-label" for="suburb">Suburb</label><input class="ge-input" id="suburb" value="Crows Nest"></div>
+              <div class="ge-field"><label class="ge-label" for="bio">Bio <span class="ge-price-tag">lenders see this</span></label><textarea class="ge-textarea" id="bio">Freelance content creator — brand films and event coverage. Treat every rental like it's my own kit.</textarea></div>
+              <button class="ge-btn ge-btn--small" type="submit">Save profile</button>
+            </form>
+          </div>
+
+          <div class="ge-panel">
+            <p class="ge-label">Preferences</p>
+            <label class="ge-filter-check"><input type="checkbox" checked> Booking updates — email + push</label>
+            <label class="ge-filter-check"><input type="checkbox" checked> New listings near me — weekly</label>
+            <label class="ge-filter-check"><input type="checkbox"> Marketing — launch news and offers</label>
+          </div>
+
+          <div class="ge-panel ge-panel--dark">
+            <p class="ge-label" style="color: var(--ge-paper)">Got gear of your own?</p>
+            <p class="ge-small" style="color: var(--ge-paper-muted)">Your Trusted renter history carries straight over — lenders with track records get listed faster.</p>
+            <a class="ge-btn ge-btn--light ge-btn--small" href="listing-new.html" style="margin-top: var(--ge-space-2xs)">Become a lender</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="ge-chrome-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

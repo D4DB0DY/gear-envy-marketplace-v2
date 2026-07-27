@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saved — Gear Envy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon-256.png">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body data-page="saved.html" data-role="renter">
+<div id="ge-chrome-top"></div>
+
+<main class="ge-main">
+  <section class="ge-section--tight">
+    <div class="ge-container">
+      <p class="ge-eyebrow">Sam R. · Shortlist</p>
+      <h1 class="ge-h2">Saved <em>gear.</em></h1>
+      <p class="ge-lede">Your shortlist for the next shoot. Saves persist in this browser.</p>
+      <div class="ge-grid ge-grid--4" id="ge-saved"></div>
+      <div class="ge-empty" id="ge-saved-empty" hidden>
+        <p class="ge-empty-title">Nothing saved yet.</p>
+        <p class="ge-small">Tap the heart on any listing to keep it here.</p>
+        <a class="ge-btn" href="search.html" style="margin-top: var(--ge-space-xs)">Browse gear</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="ge-chrome-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  function render() {
+    var saved = JSON.parse(localStorage.getItem('ge-saved') || '[]');
+    var list = saved.map(GE.findListing).filter(Boolean);
+    document.getElementById('ge-saved').innerHTML = list.map(GE.listingCard).join('');
+    document.getElementById('ge-saved-empty').hidden = list.length > 0;
+    document.querySelectorAll('[data-save]').forEach(function (b) {
+      b.setAttribute('aria-pressed', 'true');
+      b.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var s = JSON.parse(localStorage.getItem('ge-saved') || '[]').filter(function (x) { return x !== b.dataset.save; });
+        localStorage.setItem('ge-saved', JSON.stringify(s));
+        GE.toast('Removed from shortlist');
+        render();
+      });
+    });
+  }
+  render();
+});
+</script>
+</body>
+</html>

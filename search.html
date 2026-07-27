@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse gear — Gear Envy</title>
+<meta name="description" content="Browse cameras, drones and support gear from verified Sydney owners.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon-256.png">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body data-page="search.html" data-role="public">
+<div id="ge-chrome-top"></div>
+
+<main class="ge-main">
+  <section class="ge-section--tight">
+    <div class="ge-container">
+
+      <form class="ge-searchbar" action="search.html" method="get" role="search" aria-label="Search gear" style="margin-bottom: var(--ge-space-m)">
+        <div class="ge-searchbar-field">
+          <label class="ge-searchbar-label" for="q">What</label>
+          <input class="ge-searchbar-input" id="q" name="q" type="text" placeholder="Sony A7 IV, Mavic, 35mm prime…">
+        </div>
+        <div class="ge-searchbar-field">
+          <label class="ge-searchbar-label" for="where">Where</label>
+          <input class="ge-searchbar-input" id="where" name="where" type="text" placeholder="Any suburb">
+        </div>
+        <div class="ge-searchbar-field">
+          <label class="ge-searchbar-label" for="dates">Dates</label>
+          <input class="ge-searchbar-input" id="dates" name="dates" type="text" placeholder="This weekend">
+        </div>
+        <button class="ge-btn" type="submit">Search</button>
+      </form>
+
+      <div class="ge-filter-layout">
+        <!-- Filter rail -->
+        <aside class="ge-filter-rail" aria-label="Filters">
+          <div class="ge-filter-group">
+            <p class="ge-filter-title">Category</p>
+            <div id="ge-filter-cats"></div>
+            <p class="ge-filter-note">Support &amp; accessories is native to the custom build (D-021).</p>
+          </div>
+          <div class="ge-filter-group">
+            <p class="ge-filter-title">Daily rate</p>
+            <label class="ge-filter-check"><input type="checkbox" data-price="0-40"> Under $40</label>
+            <label class="ge-filter-check"><input type="checkbox" data-price="40-80"> $40 – $80</label>
+            <label class="ge-filter-check"><input type="checkbox" data-price="80-999"> $80+</label>
+          </div>
+          <div class="ge-filter-group">
+            <p class="ge-filter-title">Host trust tier</p>
+            <label class="ge-filter-check"><input type="checkbox" data-tier="verified"> Verified+</label>
+            <label class="ge-filter-check"><input type="checkbox" data-tier="trusted"> Trusted+</label>
+            <label class="ge-filter-check"><input type="checkbox" data-tier="premium"> Premium+</label>
+          </div>
+          <div class="ge-filter-group">
+            <p class="ge-filter-title">Availability</p>
+            <label class="ge-filter-check"><input type="checkbox" data-avail="1"> Available for my dates</label>
+          </div>
+        </aside>
+
+        <!-- Results -->
+        <div>
+          <div class="ge-results-meta">
+            <p class="ge-small" id="ge-results-count" aria-live="polite"></p>
+            <div class="ge-cluster">
+              <span class="ge-small">Sort:</span>
+              <button class="ge-chip" data-sort="reco" aria-pressed="true">Recommended</button>
+              <button class="ge-chip" data-sort="price-asc" aria-pressed="false">Price ↑</button>
+              <button class="ge-chip" data-sort="price-desc" aria-pressed="false">Price ↓</button>
+              <button class="ge-chip" data-sort="rating" aria-pressed="false">Top rated</button>
+            </div>
+          </div>
+          <div class="ge-grid ge-grid--3" id="ge-results"></div>
+          <div class="ge-empty" id="ge-no-results" hidden>
+            <p class="ge-empty-title">Nothing matches — yet.</p>
+            <p class="ge-small">Try widening the price range or clearing a category. New listings land every week.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div id="ge-chrome-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var params = new URLSearchParams(location.search);
+  var state = {
+    q: params.get('q') || '', cat: params.get('cat') || '', sub: params.get('sub') || '',
+    price: [], tiers: [], avail: false, sort: 'reco'
+  };
+  var qInput = document.getElementById('q');
+  qInput.value = state.q;
+
+  /* Category checkboxes */
+  var catsHtml = GE.categories.map(function (c) {
+    return '<label class="ge-filter-check"><input type="checkbox" data-cat="' + c.id + '"' +
+      (state.cat === c.id ? ' checked' : '') + '> ' + c.label + '</label>';
+  }).join('');
+  document.getElementById('ge-filter-cats').innerHTML = catsHtml;
+
+  var tierOrder = { verified: 0, trusted: 1, premium: 2, elite: 3 };
+
+  function apply() {
+    var list = GE.listings.slice();
+    if (state.q) {
+      var q = state.q.toLowerCase();
+      list = list.filter(function (l) { return (l.title + ' ' + l.sub + ' ' + l.suburb).toLowerCase().indexOf(q) > -1; });
+    }
+    if (state.cat) list = list.filter(function (l) { return l.category === state.cat; });
+    if (state.sub) list = list.filter(function (l) { return l.sub === state.sub; });
+    if (state.price.length) list = list.filter(function (l) {
+      return state.price.some(function (r) { var p = r.split('-'); return l.rate >= +p[0] && l.rate < +p[1]; });
+    });
+    if (state.tiers.length) {
+      var min = Math.min.apply(null, state.tiers.map(function (t) { return tierOrder[t]; }));
+      list = list.filter(function (l) { return tierOrder[GE.findHost(l.host).tier] >= min; });
+    }
+    if (state.avail) list = list.filter(function (l) { return l.available; });
+    if (state.sort === 'price-asc') list.sort(function (a, b) { return a.rate - b.rate; });
+    else if (state.sort === 'price-desc') list.sort(function (a, b) { return b.rate - a.rate; });
+    else if (state.sort === 'rating') list.sort(function (a, b) { return b.rating - a.rating; });
+
+    document.getElementById('ge-results').innerHTML = list.map(GE.listingCard).join('');
+    document.getElementById('ge-results-count').textContent =
+      list.length + ' of ' + GE.listings.length + ' listings · Sydney lower north shore & northern beaches';
+    document.getElementById('ge-no-results').hidden = list.length > 0;
+
+    /* re-bind save buttons for freshly rendered cards */
+    document.querySelectorAll('[data-save]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var on = b.getAttribute('aria-pressed') === 'true';
+        b.setAttribute('aria-pressed', String(!on));
+        GE.toast(!on ? 'Saved to your shortlist' : 'Removed from shortlist');
+      });
+    });
+  }
+
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.dataset.cat !== undefined) { state.cat = t.checked ? t.dataset.cat : ''; apply(); }
+    if (t.dataset.price) { t.checked ? state.price.push(t.dataset.price) : state.price = state.price.filter(function (x) { return x !== t.dataset.price; }); apply(); }
+    if (t.dataset.tier) { t.checked ? state.tiers.push(t.dataset.tier) : state.tiers = state.tiers.filter(function (x) { return x !== t.dataset.tier; }); apply(); }
+    if (t.dataset.avail) { state.avail = t.checked; apply(); }
+  });
+
+  document.querySelectorAll('[data-sort]').forEach(function (c) {
+    c.addEventListener('click', function () {
+      document.querySelectorAll('[data-sort]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      c.setAttribute('aria-pressed', 'true');
+      state.sort = c.dataset.sort; apply();
+    });
+  });
+
+  apply();
+});
+</script>
+</body>
+</html>

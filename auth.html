@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — Gear Envy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon-256.png">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body data-page="auth.html" data-role="public">
+<div id="ge-chrome-top"></div>
+
+<main class="ge-main">
+  <section class="ge-section">
+    <div class="ge-container" style="max-width: 480px">
+
+      <p class="ge-eyebrow" id="ge-auth-eyebrow">Welcome back</p>
+      <h1 class="ge-h2" id="ge-auth-title">Sign in to <em>Gear Envy.</em></h1>
+
+      <!-- Role chooser (join mode) -->
+      <div class="ge-grid ge-grid--2" id="ge-role-chooser" hidden style="margin-bottom: var(--ge-space-m)">
+        <button class="ge-panel" data-role-pick="renter" style="cursor:pointer; text-align:left">
+          <h2 class="ge-h4">I want to rent</h2>
+          <p class="ge-small">Book cameras &amp; drones for shoots and weekends.</p>
+        </button>
+        <button class="ge-panel" data-role-pick="lender" style="cursor:pointer; text-align:left">
+          <h2 class="ge-h4">I want to lend</h2>
+          <p class="ge-small">Put your idle kit to work on your terms.</p>
+        </button>
+      </div>
+
+      <form data-demo="" id="ge-auth-form">
+        <div class="ge-field" id="ge-name-field" hidden>
+          <label class="ge-label" for="name">Full name</label>
+          <input class="ge-input" id="name" autocomplete="name">
+        </div>
+        <div class="ge-field">
+          <label class="ge-label" for="email">Email</label>
+          <input class="ge-input" id="email" type="email" autocomplete="email" placeholder="you@example.com.au" required>
+        </div>
+        <div class="ge-field">
+          <label class="ge-label" for="pw">Password</label>
+          <input class="ge-input" id="pw" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="ge-btn ge-btn--block" type="submit" id="ge-auth-btn">Sign in</button>
+        <p class="ge-hint" style="text-align:center" id="ge-auth-swap-wrap">
+          <span id="ge-auth-swap-text">New here?</span>
+          <a class="ge-link" href="#" id="ge-auth-swap">Create an account</a>
+        </p>
+      </form>
+
+      <div class="ge-notice" style="margin-top: var(--ge-space-m)">
+        <div><strong>Prototype note:</strong> auth is mocked. "Sign in" drops you into the renter app as Sam R.; join-as-lender goes straight to the listing wizard. In production this is Supabase Auth + Stripe Identity.</div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div id="ge-chrome-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var join = new URLSearchParams(location.search).get('mode') === 'join';
+  var pickedRole = 'renter';
+
+  function render() {
+    document.getElementById('ge-auth-eyebrow').textContent = join ? 'Join Gear Envy' : 'Welcome back';
+    document.getElementById('ge-auth-title').innerHTML = join ? 'Create your <em>account.</em>' : 'Sign in to <em>Gear Envy.</em>';
+    document.getElementById('ge-role-chooser').hidden = !join;
+    document.getElementById('ge-name-field').hidden = !join;
+    document.getElementById('ge-auth-btn').textContent = join ? 'Create account' : 'Sign in';
+    document.getElementById('ge-auth-swap-text').textContent = join ? 'Already have an account?' : 'New here?';
+    document.getElementById('ge-auth-swap').textContent = join ? 'Sign in' : 'Create an account';
+  }
+
+  document.querySelectorAll('[data-role-pick]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      pickedRole = b.dataset.rolePick;
+      document.querySelectorAll('[data-role-pick]').forEach(function (x) { x.style.borderColor = 'var(--ge-line)'; });
+      b.style.borderColor = 'var(--ge-ink)';
+      b.style.borderWidth = 'var(--ge-border-width-strong)';
+      GE.toast(pickedRole === 'lender' ? 'Lender account — you\'ll start the listing wizard' : 'Renter account');
+    });
+  });
+
+  document.getElementById('ge-auth-swap').addEventListener('click', function (e) {
+    e.preventDefault(); join = !join; render();
+  });
+
+  document.getElementById('ge-auth-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    GE.toast(join ? 'Account created — welcome aboard' : 'Signed in — welcome back');
+    var dest = join && pickedRole === 'lender' ? 'listing-new.html' : 'trips.html';
+    setTimeout(function () { location.href = dest; }, 700);
+  });
+
+  render();
+});
+</script>
+</body>
+</html>

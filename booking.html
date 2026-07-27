@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking — Gear Envy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon-256.png">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body data-page="booking.html" data-role="renter">
+<div id="ge-chrome-top"></div>
+
+<main class="ge-main">
+  <section class="ge-section--tight">
+    <div class="ge-container" id="ge-booking-root"></div>
+  </section>
+</main>
+
+<div id="ge-chrome-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var id = new URLSearchParams(location.search).get('id') || 'b1';
+  var b = GE.bookings.filter(function (x) { return x.id === id; })[0] || GE.bookings[0];
+  var l = GE.findListing(b.listing);
+  var h = GE.findHost(b.host);
+  var fmt = function (s) { return new Date(s + 'T00:00').toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }); };
+
+  var stages = ['requested', 'approved', 'checked-out', 'completed'];
+  var labels = { requested: 'Requested', approved: 'Approved & paid', 'checked-out': 'Checked out', completed: 'Returned & reviewed' };
+  var metas = {
+    requested: 'Waiting on ' + h.name.split(' ')[0] + ' — usually ' + h.responseTime,
+    approved: 'Pickup address unlocked · deposit pre-auth 24h before pickup',
+    'checked-out': 'Photo check-out done · deposit ' + GE.money(b.deposit) + ' held',
+    completed: 'Deposit released · double-blind review window open'
+  };
+  var currentIdx = stages.indexOf(b.status);
+  var timeline = stages.map(function (s, i) {
+    var state = i < currentIdx ? 'done' : i === currentIdx ? (b.status === 'completed' ? 'done' : 'current') : '';
+    return '<li' + (state ? ' data-state="' + state + '"' : '') + '><p class="ge-timeline-title">' + labels[s] + '</p><p class="ge-timeline-meta">' + metas[s] + '</p></li>';
+  }).join('');
+
+  /* Handoff section only meaningful from approved onwards */
+  var handoff = '';
+  if (currentIdx >= 1) {
+    var outFilled = currentIdx >= 2, inFilled = currentIdx >= 3;
+    handoff = '<hr class="ge-hr">' +
+      '<h2 class="ge-h3">Photo handover</h2>' +
+      '<p class="ge-small" style="margin-bottom: var(--ge-space-xs)">Timestamped condition photos, taken together at pickup and return. Stored on this booking.</p>' +
+      '<p class="ge-label">Check-out ' + (outFilled ? '<span class="ge-badge ge-badge--success">Done</span>' : '<span class="ge-badge ge-badge--amber">Due at pickup</span>') + '</p>' +
+      '<div class="ge-handoff-grid" style="margin-bottom: var(--ge-space-s)">' +
+        [1, 2, 3, 4].map(function (n) {
+          return outFilled
+            ? '<div class="ge-handoff-slot ge-handoff-slot--filled"><span>✓ Photo ' + n + '</span><span class="ge-handoff-time">Sat 09:04</span></div>'
+            : '<button class="ge-handoff-slot"><span>+ Add photo ' + n + '</span><span class="ge-handoff-time">Tap at handover</span></button>';
+        }).join('') +
+      '</div>' +
+      '<p class="ge-label">Check-in ' + (inFilled ? '<span class="ge-badge ge-badge--success">Done</span>' : '<span class="ge-badge ge-badge--amber">Due at return</span>') + '</p>' +
+      '<div class="ge-handoff-grid">' +
+        [1, 2, 3, 4].map(function (n) {
+          return inFilled
+            ? '<div class="ge-handoff-slot ge-handoff-slot--filled"><span>✓ Photo ' + n + '</span><span class="ge-handoff-time">Mon 18:12</span></div>'
+            : '<button class="ge-handoff-slot"' + (outFilled ? '' : ' disabled') + '><span>+ Add photo ' + n + '</span><span class="ge-handoff-time">At return</span></button>';
+        }).join('') +
+      '</div>';
+  }
+
+  var review = '';
+  if (b.reviewPending) {
+    review = '<hr class="ge-hr"><h2 class="ge-h3">How was the kit?</h2>' +
+      '<p class="ge-small" style="margin-bottom: var(--ge-space-xs)">Double-blind: your review publishes when ' + h.name.split(' ')[0] + ' submits theirs (or after 14 days).</p>' +
+      '<form data-demo=""><div class="ge-cluster" style="margin-bottom: var(--ge-space-2xs)">' +
+      [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="ge-chip" aria-pressed="false" data-star="' + n + '">' + n + '★</button>'; }).join('') +
+      '</div><div class="ge-field"><textarea class="ge-textarea" placeholder="Condition, handover, would you rent again…"></textarea></div>' +
+      '<button class="ge-btn" type="submit">Submit review</button></form>';
+  }
+
+  document.getElementById('ge-booking-root').innerHTML =
+    '<p class="ge-eyebrow"><a class="ge-link" href="trips.html">Trips</a> · Booking #' + b.id.toUpperCase() + '</p>' +
+    '<div class="ge-split ge-split--wide-first">' +
+      '<div>' +
+        '<h1 class="ge-h2">' + l.title + '</h1>' +
+        '<p class="ge-cluster">' + GE.ratingHtml(l.rating, l.reviews) + ' · <span class="ge-small">' + l.suburb + '</span> ' + GE.tierBadge(h.tier) + '</p>' +
+        '<div class="ge-gallery-main" style="max-width: 560px"><span class="ge-frame ge-frame--large" aria-hidden="true"></span><img src="' + l.img + '" alt="' + l.title + '"></div>' +
+        handoff + review +
+      '</div>' +
+      '<div>' +
+        '<div class="ge-panel">' +
+          '<p class="ge-label">Status</p>' +
+          '<ol class="ge-timeline">' + timeline + '</ol>' +
+        '</div>' +
+        '<div class="ge-panel" style="margin-top: var(--ge-space-2xs)">' +
+          '<p class="ge-label">Booking</p>' +
+          '<div class="ge-price-rows">' +
+            '<div class="ge-price-row"><span>Dates</span><span>' + fmt(b.start) + ' → ' + fmt(b.end) + '</span></div>' +
+            '<div class="ge-price-row"><span>Pickup</span><span>' + b.pickup.split('—')[0].trim() + '</span></div>' +
+            '<div class="ge-price-row"><span>Paid</span><span>' + GE.money(b.total) + '</span></div>' +
+            '<div class="ge-price-row ge-price-row--muted"><span>Deposit</span><span>' + GE.money(b.deposit) + '</span></div>' +
+          '</div>' +
+          '<a class="ge-btn ge-btn--ghost ge-btn--block ge-btn--small" href="messages.html">Message ' + h.name.split(' ')[0] + '</a>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+
+  /* star picker + handoff slot demos */
+  document.querySelectorAll('[data-star]').forEach(function (c) {
+    c.addEventListener('click', function () {
+      document.querySelectorAll('[data-star]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      c.setAttribute('aria-pressed', 'true');
+    });
+  });
+  document.querySelectorAll('.ge-handoff-slot:not(.ge-handoff-slot--filled)').forEach(function (s) {
+    s.addEventListener('click', function () {
+      s.classList.add('ge-handoff-slot--filled');
+      s.innerHTML = '<span>✓ Photo added</span><span class="ge-handoff-time">just now</span>';
+      GE.toast('Photo timestamped on this booking');
+    });
+  });
+});
+</script>
+</body>
+</html>

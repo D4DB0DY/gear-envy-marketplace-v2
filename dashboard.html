@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lender dashboard — Gear Envy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon-256.png">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body data-page="dashboard.html" data-role="lender">
+<div id="ge-chrome-top"></div>
+
+<main class="ge-main">
+  <section class="ge-section--tight">
+    <div class="ge-container">
+
+      <p class="ge-eyebrow">Dan K. · Premium lender · Mosman</p>
+      <h1 class="ge-h2">Morning, <em>Dan.</em></h1>
+
+      <!-- Stats -->
+      <div class="ge-grid ge-grid--4" style="margin: var(--ge-space-s) 0">
+        <div class="ge-stat"><p class="ge-stat-label">July earnings</p><p class="ge-stat-value">$510</p><p class="ge-stat-delta">↑ 18% vs June</p></div>
+        <div class="ge-stat"><p class="ge-stat-label">Booked days · Aug</p><p class="ge-stat-value">9</p><p class="ge-stat-delta">3 weekends fully booked</p></div>
+        <div class="ge-stat"><p class="ge-stat-label">Rating</p><p class="ge-stat-value">4.9★</p><p class="ge-stat-delta">47 reviews</p></div>
+        <div class="ge-stat"><p class="ge-stat-label">Pending payout</p><p class="ge-stat-value">$303</p><p class="ge-stat-delta">Lands 29 Jul</p></div>
+      </div>
+
+      <div class="ge-split ge-split--wide-first">
+        <div class="ge-stack" style="gap: var(--ge-space-xs)">
+
+          <!-- Requests -->
+          <div class="ge-panel">
+            <div class="ge-row-card-head" style="margin-bottom: var(--ge-space-2xs)">
+              <p class="ge-label" style="margin:0">Booking requests <span class="ge-badge ge-badge--fail">2 need an answer</span></p>
+              <a class="ge-link ge-small" href="requests.html">All requests</a>
+            </div>
+            <div class="ge-stack" id="ge-dash-requests"></div>
+          </div>
+
+          <!-- Nudges -->
+          <div class="ge-panel ge-panel--raised">
+            <p class="ge-label">Worth doing</p>
+            <div class="ge-stack">
+              <span class="ge-small">→ Your A7 IV sits idle 22 days in August. Lenders who open midweek days earn ~30% more <span class="ge-price-tag">[ILLUSTRATIVE]</span> — <a class="ge-link" href="calendar.html">open your calendar</a>.</span>
+              <span class="ge-small">→ The 85mm has 3 saves this week but no bookings. A $3 rate tweak would put it under the $35 filter — <a class="ge-link" href="listings.html">review pricing</a>.</span>
+              <span class="ge-small">→ Marcus returns the A7 IV on 28 Jul. Check-in photos due at handover — <a class="ge-link" href="requests.html">view booking</a>.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini calendar + quick links -->
+        <div class="ge-stack" style="gap: var(--ge-space-xs)">
+          <div class="ge-panel">
+            <p class="ge-label">August at a glance</p>
+            <div class="ge-cal" data-cal data-select="none" data-booked="2026-08-01,2026-08-02,2026-08-14,2026-08-15,2026-08-16"></div>
+            <a class="ge-btn ge-btn--ghost ge-btn--small ge-btn--block" href="calendar.html" style="margin-top: var(--ge-space-2xs)">Manage availability</a>
+          </div>
+          <div class="ge-panel ge-panel--dark">
+            <p class="ge-label" style="color:var(--ge-paper)">List something new</p>
+            <p class="ge-small" style="color:var(--ge-paper-muted)">Lenders with 3+ listings get 2× the requests <span class="ge-price-tag">[ILLUSTRATIVE]</span>.</p>
+            <a class="ge-btn ge-btn--light ge-btn--small" href="listing-new.html" style="margin-top: var(--ge-space-2xs)">Start a listing</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div id="ge-chrome-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var reqs = GE.bookings.filter(function (b) { return b.role === 'lender' && b.status === 'requested'; });
+  var fmt = function (s) { return new Date(s + 'T00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }); };
+  document.getElementById('ge-dash-requests').innerHTML = reqs.map(function (b) {
+    var l = GE.findListing(b.listing);
+    return '<div class="ge-row-card">' +
+      '<div class="ge-row-card-head"><div>' +
+        '<p class="ge-row-card-title">' + l.title + '</p>' +
+        '<p class="ge-row-card-meta">' + b.renter.name + ' ' + GE.tierBadge(b.renter.tier) + ' · ' + b.renter.rating + '★ · ' + b.renter.rentals + ' rentals</p>' +
+        '<p class="ge-row-card-meta">' + fmt(b.start) + ' → ' + fmt(b.end) + ' · ' + b.days + ' days · payout ' + GE.money(b.payout) + '</p>' +
+      '</div><span class="ge-badge ge-badge--amber">' + b.requestedAgo + '</span></div>' +
+      '<div class="ge-row-card-actions">' +
+        '<button class="ge-btn ge-btn--small" data-approve>Approve</button>' +
+        '<button class="ge-btn ge-btn--ghost ge-btn--small" data-decline>Decline</button>' +
+        '<a class="ge-btn ge-btn--ghost ge-btn--small" href="requests.html">Details</a>' +
+      '</div></div>';
+  }).join('');
+  document.querySelectorAll('[data-approve]').forEach(function (b) {
+    b.addEventListener('click', function () { b.closest('.ge-row-card').style.opacity = '0.4'; GE.toast('Approved — renter charged, address unlocked'); });
+  });
+  document.querySelectorAll('[data-decline]').forEach(function (b) {
+    b.addEventListener('click', function () { b.closest('.ge-row-card').style.opacity = '0.4'; GE.toast('Declined — renter notified, no charge'); });
+  });
+});
+</script>
+</body>
+</html>

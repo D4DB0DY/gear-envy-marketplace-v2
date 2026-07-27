@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messages — Gear Envy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon-256.png">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+<style>
+.ge-msg-layout { display: grid; gap: var(--ge-space-m); }
+@media (min-width: 1024px) { .ge-msg-layout { grid-template-columns: 320px 1fr; align-items: start; } }
+</style>
+</head>
+<body data-page="messages.html" data-role="renter">
+<div id="ge-chrome-top"></div>
+
+<main class="ge-main">
+  <section class="ge-section--tight">
+    <div class="ge-container">
+      <p class="ge-eyebrow">Sam R. · Inbox</p>
+      <h1 class="ge-h2">Messages.</h1>
+
+      <div class="ge-moderation" style="margin: var(--ge-space-xs) 0 var(--ge-space-m)">
+        <div><strong>Keep it on-platform.</strong> Messages are screened for contact details and off-platform payment hints — outside a booking, your deposit, protection and reviews don't exist.</div>
+      </div>
+
+      <div class="ge-msg-layout">
+        <div class="ge-conversation-list" id="ge-threads"></div>
+
+        <div class="ge-panel">
+          <div id="ge-thread-head" style="margin-bottom: var(--ge-space-xs)"></div>
+          <div class="ge-thread" id="ge-thread"></div>
+          <form data-demo="" style="margin-top: var(--ge-space-m)">
+            <div class="ge-field" style="margin-bottom: var(--ge-space-2xs)">
+              <label class="ge-sr-only" for="reply">Reply</label>
+              <textarea class="ge-textarea" id="reply" placeholder="Write a reply…" style="min-height: var(--ge-control-height)"></textarea>
+            </div>
+            <button class="ge-btn ge-btn--small" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="ge-chrome-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  function renderList(activeId) {
+    document.getElementById('ge-threads').innerHTML = GE.messages.map(function (t) {
+      var h = GE.findHost(t.with), l = GE.findListing(t.listing);
+      var last = t.thread[t.thread.length - 1];
+      return '<a class="ge-conversation-row" href="#" data-thread="' + t.id + '" aria-current="' + (t.id === activeId) + '">' +
+        '<span class="ge-avatar">' + h.initials + '</span>' +
+        '<span style="min-width:0"><p class="ge-conversation-name">' + h.name + (t.unread ? ' <span class="ge-unread">' + t.unread + '</span>' : '') + '</p>' +
+        '<p class="ge-conversation-preview">' + l.title + ' — ' + last.text.slice(0, 48) + '…</p></span></a>';
+    }).join('');
+    document.querySelectorAll('[data-thread]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); openThread(a.dataset.thread); });
+    });
+  }
+
+  function openThread(id) {
+    var t = GE.messages.filter(function (x) { return x.id === id; })[0];
+    var h = GE.findHost(t.with), l = GE.findListing(t.listing);
+    t.unread = 0;
+    renderList(id);
+    document.getElementById('ge-thread-head').innerHTML =
+      '<p class="ge-host-card-name">' + h.name + ' ' + GE.tierBadge(h.tier) + '</p>' +
+      '<p class="ge-small">Re: ' + l.title + ' · <a class="ge-link" href="listing.html?id=' + l.id + '">view listing</a></p>';
+    document.getElementById('ge-thread').innerHTML = t.thread.map(function (m) {
+      return '<div class="ge-bubble ge-bubble--' + (m.from === 'me' ? 'me' : 'them') + (m.flagged ? ' ge-bubble--flagged' : '') + '">' +
+        m.text + '<span class="ge-bubble-time">' + m.time + (m.flagged ? ' · flagged — contact details hidden until booking is approved' : '') + '</span></div>';
+    }).join('');
+  }
+
+  renderList(GE.messages[0].id);
+  openThread(GE.messages[0].id);
+});
+</script>
+</body>
+</html>

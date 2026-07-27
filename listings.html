@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My listings — Gear Envy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon-256.png">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body data-page="listings.html" data-role="lender">
+<div id="ge-chrome-top"></div>
+
+<main class="ge-main">
+  <section class="ge-section--tight">
+    <div class="ge-container">
+      <div class="ge-row-card-head" style="margin-bottom: var(--ge-space-s)">
+        <div>
+          <p class="ge-eyebrow">Dan K. · Catalogue</p>
+          <h1 class="ge-h2">Your <em>listings.</em></h1>
+        </div>
+        <a class="ge-btn" href="listing-new.html">+ New listing</a>
+      </div>
+
+      <div class="ge-stack" id="ge-my-listings" style="max-width: 860px"></div>
+    </div>
+  </section>
+</main>
+
+<div id="ge-chrome-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  /* Dan's listings (h1), with fictional performance stats */
+  var perf = {
+    l1: { views: 214, saves: 18, bookedDays: 11, revenue: 743, status: 'live' },
+    l8: { views: 96, saves: 9, bookedDays: 4, revenue: 129, status: 'live' }
+  };
+  var mine = GE.listings.filter(function (l) { return l.host === 'h1'; });
+
+  document.getElementById('ge-my-listings').innerHTML = mine.map(function (l) {
+    var p = perf[l.id] || { views: 40, saves: 3, bookedDays: 2, revenue: 60, status: 'live' };
+    return '<div class="ge-row-card">' +
+      '<div class="ge-row-card-head">' +
+        '<div style="display:flex; gap: var(--ge-space-2xs); align-items:center">' +
+          '<img src="' + l.img + '" alt="" style="width: var(--ge-avatar-l); height: var(--ge-avatar-l); object-fit: cover; border-radius: var(--ge-radius-s)">' +
+          '<div><p class="ge-row-card-title">' + l.title + '</p>' +
+          '<p class="ge-row-card-meta">' + l.sub + ' · ' + GE.money(l.rate) + '/day · deposit ' + GE.money(l.deposit) + '</p></div>' +
+        '</div>' +
+        '<span class="ge-badge ge-badge--success">' + p.status.toUpperCase() + '</span>' +
+      '</div>' +
+      '<div class="ge-cluster">' +
+        '<span class="ge-badge">' + p.views + ' views · 30d</span>' +
+        '<span class="ge-badge">' + p.saves + ' saves</span>' +
+        '<span class="ge-badge">' + p.bookedDays + ' booked days</span>' +
+        '<span class="ge-badge ge-badge--amber">' + GE.money(p.revenue) + ' earned · 30d</span>' +
+      '</div>' +
+      '<div class="ge-row-card-actions">' +
+        '<a class="ge-btn ge-btn--ghost ge-btn--small" href="listing.html?id=' + l.id + '">View as renter</a>' +
+        '<a class="ge-btn ge-btn--ghost ge-btn--small" href="calendar.html">Availability</a>' +
+        '<button class="ge-btn ge-btn--ghost ge-btn--small" onclick="GE.toast(\'Demo — edit flow mocked\')">Edit</button>' +
+        '<button class="ge-btn ge-btn--ghost ge-btn--small" onclick="GE.toast(\'Listing paused — hidden from search\')">Pause</button>' +
+      '</div></div>';
+  }).join('');
+});
+</script>
+</body>
+</html>

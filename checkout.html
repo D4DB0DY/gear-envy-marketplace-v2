@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Gear Envy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon-256.png">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body data-page="checkout.html" data-role="public">
+<div id="ge-chrome-top"></div>
+
+<main class="ge-main">
+  <section class="ge-section--tight">
+    <div class="ge-container">
+
+      <ol class="ge-stepper" aria-label="Checkout steps">
+        <li aria-current="step"><span class="ge-stepper-num">01</span> Review booking</li>
+        <li><span class="ge-stepper-num">02</span> Protection &amp; deposit</li>
+        <li><span class="ge-stepper-num">03</span> Payment</li>
+      </ol>
+
+      <div class="ge-split ge-split--wide-first">
+        <div>
+          <h1 class="ge-h2">Review your <em>booking.</em></h1>
+          <div id="ge-summary"></div>
+
+          <hr class="ge-hr">
+
+          <h2 class="ge-h3">Protection &amp; deposit</h2>
+          <div class="ge-notice ge-notice--amber" style="margin-bottom: var(--ge-space-xs)">
+            <div><strong>Gear protection is included on every rental.</strong> 12% of the rental value, covering accidental damage up to $2,000. It keeps a dropped lens from becoming a four-figure argument. <span class="ge-price-tag">Brief §5</span></div>
+          </div>
+          <div class="ge-notice" style="margin-bottom: var(--ge-space-m)">
+            <div><strong>Deposit hold, not a charge.</strong> A pre-authorisation is placed on your card 24 hours before pickup and released when the lender confirms the return. <span class="ge-price-tag">D-017</span></div>
+          </div>
+
+          <h2 class="ge-h3">Payment</h2>
+          <div class="ge-notice ge-notice--success" style="margin-bottom: var(--ge-space-xs)">
+            <div><strong>You're ID-verified, Sam.</strong> Payment is screened by Stripe Radar with 3D Secure — the trust stack decided under D-018.</div>
+          </div>
+          <form data-demo="confirmation.html" id="ge-pay-form">
+            <div class="ge-field">
+              <label class="ge-label" for="card">Card number</label>
+              <input class="ge-input" id="card" inputmode="numeric" placeholder="4242 4242 4242 4242" required>
+            </div>
+            <div class="ge-grid ge-grid--2">
+              <div class="ge-field">
+                <label class="ge-label" for="exp">Expiry</label>
+                <input class="ge-input" id="exp" placeholder="MM / YY" required>
+              </div>
+              <div class="ge-field">
+                <label class="ge-label" for="cvc">CVC</label>
+                <input class="ge-input" id="cvc" inputmode="numeric" placeholder="123" required>
+              </div>
+            </div>
+            <div class="ge-field">
+              <label class="ge-label" for="msg">Message to the lender <span class="ge-price-tag">optional</span></label>
+              <textarea class="ge-textarea" id="msg" placeholder="What you're shooting, your experience with this kit…"></textarea>
+              <p class="ge-hint">Messages are moderated to keep bookings on-platform (Brief §5).</p>
+            </div>
+            <button class="ge-btn ge-btn--block" type="submit" id="ge-pay-btn">Send booking request</button>
+            <p class="ge-hint" style="text-align:center">You won't be charged until the lender approves.</p>
+          </form>
+        </div>
+
+        <div>
+          <div class="ge-booking-panel" id="ge-panel"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div id="ge-chrome-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var p = new URLSearchParams(location.search);
+  var l = GE.findListing(p.get('listing')) || GE.listings[0];
+  var h = GE.findHost(l.host);
+  var days = +(p.get('days') || 2);
+  var start = p.get('start') || '2026-08-01';
+  var end = p.get('end') || '2026-08-02';
+  var q = GE.quote(l.rate, days);
+  var fmt = function (s) { return new Date(s + 'T00:00').toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }); };
+
+  document.getElementById('ge-summary').innerHTML =
+    '<div class="ge-row-card">' +
+      '<div class="ge-row-card-head"><div>' +
+        '<p class="ge-row-card-title">' + l.title + '</p>' +
+        '<p class="ge-row-card-meta">' + fmt(start) + ' → ' + fmt(end) + ' · ' + days + ' day' + (days > 1 ? 's' : '') + ' · pickup in ' + l.suburb + '</p>' +
+      '</div>' + GE.tierBadge(h.tier) + '</div>' +
+      '<p class="ge-small">Lent by ' + h.name + ' · ' + GE.ratingHtml(h.rating, h.reviews) + ' · responds ' + h.responseTime + '</p>' +
+    '</div>';
+
+  document.getElementById('ge-panel').innerHTML =
+    '<p class="ge-label">Price breakdown</p>' +
+    '<div class="ge-price-rows">' +
+      '<div class="ge-price-row"><span>' + GE.money(l.rate) + ' × ' + days + ' day' + (days > 1 ? 's' : '') + '</span><span>' + GE.money(q.sub) + '</span></div>' +
+      '<div class="ge-price-row"><span>Gear protection (12%)</span><span>' + GE.money(q.protection) + '</span></div>' +
+      '<div class="ge-price-row ge-price-row--muted"><span>Renter service fee</span><span>$0 <span class="ge-price-tag">D-011</span></span></div>' +
+      '<div class="ge-price-row ge-price-row--total"><span>Total on approval</span><span>' + GE.money(q.total) + '</span></div>' +
+      '<div class="ge-price-row ge-price-row--muted"><span>Deposit hold (24h before pickup)</span><span>' + GE.money(l.deposit) + '</span></div>' +
+    '</div>' +
+    '<div class="ge-stack">' +
+      '<span class="ge-small">Free cancellation until 7 days before pickup <span class="ge-price-tag">[working assumption — D-012]</span></span>' +
+      '<span class="ge-small">Photo condition check at both handovers</span>' +
+    '</div>';
+});
+</script>
+</body>
+</html>

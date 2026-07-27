@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trips — Gear Envy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon-256.png">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body data-page="trips.html" data-role="renter">
+<div id="ge-chrome-top"></div>
+
+<main class="ge-main">
+  <section class="ge-section--tight">
+    <div class="ge-container">
+      <p class="ge-eyebrow">Sam R. · Trusted tier</p>
+      <h1 class="ge-h2">Your <em>trips.</em></h1>
+
+      <div class="ge-cluster" style="margin: var(--ge-space-xs) 0 var(--ge-space-m)" role="group" aria-label="Filter bookings">
+        <button class="ge-chip" data-tab="active" aria-pressed="true">Active</button>
+        <button class="ge-chip" data-tab="past" aria-pressed="false">Past</button>
+      </div>
+
+      <div class="ge-stack" id="ge-trips" style="max-width: 760px"></div>
+    </div>
+  </section>
+</main>
+
+<div id="ge-chrome-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var statusBadge = {
+    'requested': '<span class="ge-badge ge-badge--amber">Requested</span>',
+    'approved': '<span class="ge-badge ge-badge--success">Approved</span>',
+    'checked-out': '<span class="ge-badge">Gear in hand</span>',
+    'completed': '<span class="ge-badge ge-badge--verified">Completed</span>'
+  };
+  var fmt = function (s) { return new Date(s + 'T00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }); };
+
+  function row(b) {
+    var l = GE.findListing(b.listing);
+    var h = GE.findHost(b.host);
+    return '<a class="ge-row-card" href="booking.html?id=' + b.id + '" style="text-decoration:none; color:inherit">' +
+      '<div class="ge-row-card-head"><div>' +
+        '<p class="ge-row-card-title">' + l.title + '</p>' +
+        '<p class="ge-row-card-meta">' + fmt(b.start) + ' → ' + fmt(b.end) + ' · ' + b.days + ' day' + (b.days > 1 ? 's' : '') + ' · ' + l.suburb + ' · ' + h.name + '</p>' +
+      '</div>' + statusBadge[b.status] + '</div>' +
+      '<p class="ge-small">Total ' + GE.money(b.total) + ' · deposit ' + GE.money(b.deposit) + (b.status === 'checked-out' ? ' held' : b.status === 'completed' ? ' released' : ' pending') + '</p>' +
+      (b.reviewPending ? '<span class="ge-badge ge-badge--amber">Review due — double-blind</span>' : '') +
+    '</a>';
+  }
+
+  function render(tab) {
+    var list = GE.bookings.filter(function (b) {
+      if (b.role !== 'renter') return false;
+      return tab === 'active' ? b.status !== 'completed' : b.status === 'completed';
+    });
+    document.getElementById('ge-trips').innerHTML = list.length ? list.map(row).join('') :
+      '<div class="ge-empty"><p class="ge-empty-title">Nothing here yet.</p><p class="ge-small">Your ' + tab + ' bookings will live here.</p></div>';
+  }
+
+  document.querySelectorAll('[data-tab]').forEach(function (c) {
+    c.addEventListener('click', function () {
+      document.querySelectorAll('[data-tab]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      c.setAttribute('aria-pressed', 'true');
+      render(c.dataset.tab);
+    });
+  });
+  render('active');
+});
+</script>
+</body>
+</html>

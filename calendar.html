@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Availability — Gear Envy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon-256.png">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body data-page="calendar.html" data-role="lender">
+<div id="ge-chrome-top"></div>
+
+<main class="ge-main">
+  <section class="ge-section--tight">
+    <div class="ge-container">
+      <p class="ge-eyebrow">Dan K. · Availability</p>
+      <h1 class="ge-h2">Your <em>calendar.</em></h1>
+
+      <div class="ge-split">
+        <div>
+          <div class="ge-panel">
+            <div class="ge-row-card-head" style="margin-bottom: var(--ge-space-2xs)">
+              <p class="ge-label" style="margin:0">Sony A7 IV + 24–70mm GM II</p>
+              <span class="ge-badge ge-badge--success">LIVE</span>
+            </div>
+            <div class="ge-cal" data-cal data-select="range"
+                 data-booked="2026-08-01,2026-08-02,2026-08-14,2026-08-15,2026-08-16"
+                 data-blocked="2026-08-21,2026-08-22,2026-08-23"></div>
+            <p class="ge-hint" style="margin-top: var(--ge-space-2xs)">Pick two dates to block them for personal use. Booked days are locked by rentals.</p>
+            <div class="ge-cal-legend" style="margin-top: var(--ge-space-2xs)">
+              <span><span class="ge-cal-swatch" style="background:var(--ge-cal-booked-bg)"></span>Booked</span>
+              <span><span class="ge-cal-swatch" style="background:var(--ge-cal-blocked-bg)"></span>Blocked by you</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ge-stack" style="gap: var(--ge-space-xs)">
+          <div class="ge-panel">
+            <p class="ge-label">Pricing rules</p>
+            <div class="ge-price-rows">
+              <div class="ge-price-row"><span>Base daily rate</span><span>$89</span></div>
+              <div class="ge-price-row"><span>Weekend rate (Fri–Sun)</span><span>$99</span></div>
+              <div class="ge-price-row"><span>Weekly discount</span><span>−15%</span></div>
+            </div>
+            <button class="ge-btn ge-btn--ghost ge-btn--small" onclick="GE.toast('Demo — pricing rules mocked')" style="margin-top: var(--ge-space-2xs)">Edit rules</button>
+          </div>
+          <div class="ge-panel">
+            <p class="ge-label">Upcoming</p>
+            <div class="ge-stack">
+              <span class="ge-small"><strong>1–2 Aug</strong> · Marcus L. — checked out, returns Tue</span>
+              <span class="ge-small"><strong>14–16 Aug</strong> · approved · payout $227</span>
+              <span class="ge-small"><strong>21–23 Aug</strong> · blocked — your Blue Mountains trip</span>
+            </div>
+          </div>
+          <div class="ge-notice ge-notice--amber">
+            <div>Midweek days are 70% less likely to book <span class="ge-price-tag">[ILLUSTRATIVE]</span> — consider a midweek rate to pull freelancers between gigs.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div id="ge-chrome-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelector('[data-cal]').addEventListener('ge:range', function (e) {
+    if (e.detail.length === 2) GE.toast('Blocked ' + e.detail[0] + ' → ' + e.detail[1] + ' for personal use');
+  });
+});
+</script>
+</body>
+</html>

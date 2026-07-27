@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earnings — Gear Envy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon-256.png">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body data-page="earnings.html" data-role="lender">
+<div id="ge-chrome-top"></div>
+
+<main class="ge-main">
+  <section class="ge-section--tight">
+    <div class="ge-container">
+      <p class="ge-eyebrow">Dan K. · Earnings</p>
+      <h1 class="ge-h2">The <em>maths.</em></h1>
+
+      <div class="ge-grid ge-grid--4" style="margin: var(--ge-space-s) 0">
+        <div class="ge-stat"><p class="ge-stat-label">July gross</p><p class="ge-stat-value">$600</p></div>
+        <div class="ge-stat"><p class="ge-stat-label">Service fees (15%)</p><p class="ge-stat-value">−$90</p></div>
+        <div class="ge-stat"><p class="ge-stat-label">July net</p><p class="ge-stat-value">$510</p><p class="ge-stat-delta">↑ 18% vs June</p></div>
+        <div class="ge-stat"><p class="ge-stat-label">All-time</p><p class="ge-stat-value">$2,847</p><p class="ge-stat-delta">since Feb 2026</p></div>
+      </div>
+
+      <div class="ge-split ge-split--wide-first">
+        <div>
+          <p class="ge-label">Payout ledger</p>
+          <div class="ge-payout-scroll">
+            <table class="ge-payout-table">
+              <thead><tr><th>Date</th><th>Booking</th><th style="text-align:right">Gross</th><th style="text-align:right">Fee 15%</th><th style="text-align:right">Net</th><th>Status</th></tr></thead>
+              <tbody id="ge-payout-rows"></tbody>
+            </table>
+          </div>
+          <p class="ge-hint" style="margin-top: var(--ge-space-2xs)">Payouts release when the lender confirms the return check-in. Monthly statements are exportable for tax time — rental income is generally assessable in Australia.</p>
+        </div>
+
+        <div class="ge-stack" style="gap: var(--ge-space-xs)">
+          <div class="ge-panel">
+            <p class="ge-label">Payout method</p>
+            <div class="ge-row-card-head"><span class="ge-small ge-mono">BSB 062-001 · •••• 4821</span><span class="ge-badge ge-badge--success">VERIFIED</span></div>
+            <p class="ge-hint">Stripe Connect Express — payouts land the business day after return confirmation.</p>
+            <button class="ge-btn ge-btn--ghost ge-btn--small" onclick="GE.toast('Demo — Stripe Express dashboard')" style="margin-top: var(--ge-space-2xs)">Manage in Stripe</button>
+          </div>
+          <div class="ge-panel ge-panel--raised">
+            <p class="ge-label">Where the 15% goes</p>
+            <div class="ge-stack">
+              <span class="ge-small">→ Payments &amp; 3D Secure processing (~2%)</span>
+              <span class="ge-small">→ The self-funded protection pool (D-006)</span>
+              <span class="ge-small">→ ID review, deposits, dispute handling</span>
+              <span class="ge-small">→ The platform itself</span>
+            </div>
+            <p class="ge-hint" style="margin-top: var(--ge-space-2xs)">Working default under D-011 — undercuts the 20% AU benchmark.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div id="ge-chrome-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var fmt = function (s) { return new Date(s + 'T00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }); };
+  document.getElementById('ge-payout-rows').innerHTML = GE.payouts.map(function (p) {
+    var status = p.status === 'paid'
+      ? '<span class="ge-badge ge-badge--success">PAID</span>'
+      : '<span class="ge-badge ge-badge--amber">PENDING</span>';
+    return '<tr><td>' + fmt(p.date) + '</td><td>#' + p.booking.toUpperCase() + '</td>' +
+      '<td class="ge-num">' + GE.money(p.gross) + '</td><td class="ge-num">−' + GE.money(p.fee) + '</td>' +
+      '<td class="ge-num"><strong>' + GE.money(p.net) + '</strong></td><td>' + status + '</td></tr>';
+  }).join('');
+});
+</script>
+</body>
+</html>
